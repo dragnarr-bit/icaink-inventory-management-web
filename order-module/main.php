@@ -4,7 +4,7 @@
     <table id="data-list">
       <tr>
         <th>#</th>
-        <th>Order Date / ID</th>
+        <th class="order-date-id">Order Date / ID</th>
         <th>Customer Name</th>
         <th>Address</th>
         <th>Contact Number</th>
@@ -20,7 +20,7 @@ foreach($order->list_order() as $value){
 ?>
       <tr>
         <td><?php echo $count;?></td>
-        <td><a href="index.php?page=orders&action=order&id=<?php echo $order_id;?>"><?php echo $order_date_added.' - '.$order_id;?></a></td>
+        <td class="order-date-id"><a href="index.php?page=orders&action=order&id=<?php echo $order_id;?>"><?php echo $order_date_added.' - '.$order_id;?></a></td>
         <td><?php echo $order_customer;?></td>
           <td><?php echo $order_address;?></td>
           <td><?php echo $order_amount;?></td>

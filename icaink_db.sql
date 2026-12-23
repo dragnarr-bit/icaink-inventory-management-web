@@ -23,10 +23,10 @@ INSERT INTO `tbl_users` (`user_id`, `user_lastname`, `user_firstname`, `user_ema
 	(10000001, 'Fukushima', 'Shuto', 'shutofukushima@email.com', '9dd4e461268c8034f5c8564e155c67a6', '2023-02-15', '21:47:07', '2023-04-01', '00:15:40', 1, '', 'Manager'),
 	(10000002, 'Libo-on', 'Jahziel Banne', 'jahziel@email.com', '9dd4e461268c8034f5c8564e155c67a6', '2023-02-19', '20:51:44', '0000-00-00', '00:00:00', 1, '', 'Staff'),
 	(10000003, 'Paredes', 'Lia', 'liaprds@gmail.com', '9dd4e461268c8034f5c8564e155c67a6', '2023-02-19', '20:57:06', '0000-00-00', '00:00:00', 1, '', 'Staff'),
-	(10000004, 'Uzumaki', 'Naruto', 'naruto@email.com', '9dd4e461268c8034f5c8564e155c67a6', '2023-02-19', '22:04:41', '2023-05-14', '00:00:00', 1, '', 'Staff');
-    (10000007, 'Gumban', 'Leonard', 'lg@email.com', '9dd4e461268c8034f5c8564e155c67a6', '2023-05-14', '22:45:57', '2023-05-14', '22:46:00', 1, '', 'Supervisor');
+	(10000004, 'Uzumaki', 'Naruto', 'naruto@email.com', '9dd4e461268c8034f5c8564e155c67a6', '2023-02-19', '22:04:41', '2023-05-14', '00:00:00', 1, '', 'Staff'),
+	(10000007, 'Gumban', 'Leonard', 'lg@email.com', '9dd4e461268c8034f5c8564e155c67a6', '2023-05-14', '22:45:57', '2023-05-14', '22:46:00', 1, '', 'Supervisor');
     
----------------------------------------------------------------------
+-- -------------------------------------------------------------------
 DROP TABLE IF EXISTS `tbl_product`;
 CREATE TABLE `tbl_product` (
 	`prod_id` INT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -54,7 +54,7 @@ INSERT INTO `tbl_product` (`prod_id`, `prod_name`, `prod_description`, `prod_pri
 	(1005, 'My Hero Academia - Deku', 'SIZE - INCHES | Circle: 6″ – 8″ Diameter', 200, '1005_646cdcfdec763.png', '2023-04-01', '01:49:34', '2023-04-01', '01:52:42', 1, 315),
 	(1006, 'Naruto', 'SIZE - INCHES | Circle: 5 X 5 ', 50, '1006_646cdd0948449.png', '2023-04-01', '02:24:13', '0000-00-00', '00:00:00', 1, 318),
 	(1007, 'YouTube Banner', 'SIZE - FEET | 10 X 10', 750, '1007_646cdd104de66.png', '2023-04-01', '03:54:04', '2023-04-01', '04:28:29', 1, 311);
----------------------------------------------------------------------
+-- -------------------------------------------------------------------
 DROP TABLE IF EXISTS `tbl_type`;
 CREATE TABLE `tbl_type` (
 	`type_id` INT(3) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -80,7 +80,7 @@ INSERT INTO `tbl_type` (`type_id`, `type_name`, `type_date_added`, `type_time_ad
 	(316, 'Acrylic', '2023-03-29', '22:41:13', '0000-00-00', '00:00:00', 1),
 	(317, 'Sintra', '2023-03-29', '22:41:20', '0000-00-00', '00:00:00', 1),
 	(318, 'Stickers', '2023-03-29', '22:41:25', '0000-00-00', '00:00:00', 1);
----------------------------------------------------------------------
+-- -------------------------------------------------------------------
 DROP TABLE IF EXISTS `tbl_order`;
 CREATE TABLE `tbl_order` (
 	`order_id` INT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -103,7 +103,7 @@ INSERT INTO `tbl_order` (`order_id`, `order_customer`, `order_address`, `order_a
 	(10000003, 'Bahziel Janne Bilo-on', 'Blk. 35 Lot 42,South Homes Subd.,Brgy. Sum-ag', '09123456789', '2023-03-31', '23:54:21', 0),
 	(10000004, 'Jericho Rosales', 'Blk. 46 Lot 5, DC 1, RPHS, Brgy. Alijis', '09123456789', '2023-03-31', '23:55:25', 0),
 	(10000005, 'Calvin Abueva', 'Blk 53 Lot 12, Manville Subd., Brgy. Pahanocoy', '09123456789', '2023-04-01', '02:28:58', 0);
----------------------------------------------------------------------
+-- -------------------------------------------------------------------
 DROP TABLE IF EXISTS `tbl_order_items`;
 CREATE TABLE `tbl_order_items` (
 	`order_id` INT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -117,7 +117,7 @@ ENGINE=MyISAM
 AUTO_INCREMENT=10000022
 ;
 
-INSERT INTO `tbl_order_items` (`order_id`, `pprod_id`, `order_qty`) VALUES
+INSERT INTO `tbl_order_items` (`order_id`, `prod_id`, `order_qty`) VALUES
 	(10000001, 1003, 5),
 	(10000002, 1004, 2),
 	(10000003, 1006, 1),

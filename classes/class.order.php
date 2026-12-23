@@ -14,10 +14,11 @@ class Order{
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$data = [
-			[$sname,$or_add,$amount,$NOW,$NOW,'0'],
+			[$sname,$or_add,$amount,$today,$time,'0'],
 		];
 		$stmt = $this->conn->prepare("INSERT INTO tbl_order(order_customer, order_address, order_amount, order_date_added, order_time_added,order_saved) VALUES (?,?,?,?,?,?)");
 		try {
@@ -53,9 +54,9 @@ class Order{
 		
 		//$keyword = "%".$keyword."%";
 
-		$q = $this->conn->prepare('SELECT * FROM `tbl_order` WHERE `order_customer` LIKE ?');
-		$q->bindValue(1, "%$keyword%", PDO::PARAM_STR);
-		$q->execute();
+		$q = $this->conn->prepare('SELECT * FROM `tbl_order` WHERE `order_customer` LIKE ? OR `order_address` LIKE ? OR `order_amount` LIKE ? OR CAST(`order_id` AS CHAR) LIKE ? ORDER BY `order_date_added` DESC, `order_time_added` DESC');
+		$term = "%$keyword%";
+		$q->execute([$term, $term, $term, $term]);
 
 		while($r = $q->fetch(PDO::FETCH_ASSOC)){
 		$data[]= $r;
@@ -67,7 +68,7 @@ class Order{
 		}
 	}
 	public function list_order(){
-		$sql="SELECT * FROM tbl_order";
+		$sql="SELECT * FROM tbl_order ORDER BY order_date_added DESC, order_time_added DESC, order_id DESC";
 		$q = $this->conn->query($sql) or die("failed!");
 		while($r = $q->fetch(PDO::FETCH_ASSOC)){
 		$data[]=$r;
@@ -108,8 +109,8 @@ class Order{
 		return $order_saved;
     }
 	public function list_order_items($id){
-		$sql="SELECT * FROM tbl_order_items WHERE order_id=$id";
-		$q = $this->conn->query($sql) or die("failed!");
+		$q = $this->conn->prepare("SELECT * FROM tbl_order_items WHERE order_id = ?");
+		$q->execute([(int) $id]);
 		while($r = $q->fetch(PDO::FETCH_ASSOC)){
 		$data[]=$r;
 		}
@@ -149,10 +150,10 @@ class Order{
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
 		$NOW = $NOW->format('Y-m-d H:i:s');
 		$status = 1;
-		$sql = "UPDATE tbl_order SET order_saved=:order_saved WHERE order_id=$id";
+		$sql = "UPDATE tbl_order SET order_saved=:order_saved WHERE order_id=:order_id";
 
 		$q = $this->conn->prepare($sql);
-		$q->execute(array(':order_saved'=>$status));
+		$q->execute(array(':order_saved'=>$status, ':order_id'=>(int) $id));
 		return true;
 	}	
 }

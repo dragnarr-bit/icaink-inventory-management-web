@@ -14,10 +14,11 @@ class User{
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$data = [
-			[$lastname,$firstname,$email,$password,$NOW,$NOW,'1', $access],
+			[$lastname,$firstname,$email,$password,$today,$time,'1', $access],
 		];
 		$stmt = $this->conn->prepare("INSERT INTO tbl_users (user_lastname, user_firstname, user_email, user_password, user_date_added, user_time_added, user_status, user_access) VALUES (?,?,?,?,?,?,?,?)");
 		try {
@@ -40,21 +41,22 @@ class User{
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$sql = "UPDATE tbl_users SET user_firstname=:user_firstname,user_lastname=:user_lastname,user_date_updated=:user_date_updated,user_time_updated=:user_time_updated,user_access=:user_access WHERE user_id=:user_id";
 
 		$q = $this->conn->prepare($sql);
-		$q->execute(array(':user_firstname'=>$firstname, ':user_lastname'=>$lastname,':user_date_updated'=>$NOW,':user_time_updated'=>$NOW,':user_access'=>$access,':user_id'=>$id));
+		$q->execute(array(':user_firstname'=>$firstname, ':user_lastname'=>$lastname,':user_date_updated'=>$today,':user_time_updated'=>$time,':user_access'=>$access,':user_id'=>$id));
 		return true;
 	}
     public function list_users_search($keyword){
 		
 		//$keyword = "%".$keyword."%";
 
-		$q = $this->conn->prepare('SELECT * FROM `tbl_users` WHERE `user_lastname` LIKE ?');
-		$q->bindValue(1, "%$keyword%", PDO::PARAM_STR);
-		$q->execute();
+		$q = $this->conn->prepare('SELECT * FROM `tbl_users` WHERE `user_lastname` LIKE ? OR `user_firstname` LIKE ? OR `user_email` LIKE ? ORDER BY `user_lastname`, `user_firstname`');
+		$term = "%$keyword%";
+		$q->execute([$term, $term, $term]);
 
 		while($r = $q->fetch(PDO::FETCH_ASSOC)){
 		$data[]= $r;
@@ -70,12 +72,13 @@ class User{
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$sql = "UPDATE tbl_users SET user_status=:user_status,user_date_updated=:user_date_updated,user_time_updated=:user_time_updated WHERE user_id=:user_id";
 
 		$q = $this->conn->prepare($sql);
-		$q->execute(array(':user_status'=>$status,':user_date_updated'=>$NOW,':user_time_updated'=>$NOW,':user_id'=>$id));
+		$q->execute(array(':user_status'=>$status,':user_date_updated'=>$today,':user_time_updated'=>$time,':user_id'=>$id));
 		return true;
 	}
 
@@ -83,12 +86,13 @@ class User{
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$sql = "UPDATE tbl_users SET user_email=:user_email,user_date_updated=:user_date_updated,user_time_updated=:user_time_updated WHERE user_id=:user_id";
 
 		$q = $this->conn->prepare($sql);
-		$q->execute(array(':user_email'=>$email,':user_date_updated'=>$NOW,':user_time_updated'=>$NOW,':user_id'=>$id));
+		$q->execute(array(':user_email'=>$email,':user_date_updated'=>$today,':user_time_updated'=>$time,':user_id'=>$id));
 		return true;
 	}
 
@@ -96,17 +100,18 @@ class User{
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$sql = "UPDATE tbl_users SET user_password=:user_password,user_date_updated=:user_date_updated,user_time_updated=:user_time_updated WHERE user_id=:user_id";
 
 		$q = $this->conn->prepare($sql);
-		$q->execute(array(':user_password'=>$password,':user_date_updated'=>$NOW,':user_time_updated'=>$NOW,':user_id'=>$id));
+		$q->execute(array(':user_password'=>$password,':user_date_updated'=>$today,':user_time_updated'=>$time,':user_id'=>$id));
 		return true;
 	}
 	
 	public function list_users(){
-		$sql="SELECT * FROM tbl_users";
+		$sql="SELECT * FROM tbl_users ORDER BY user_lastname, user_firstname";
 		$q = $this->conn->query($sql) or die("failed!");
 		while($r = $q->fetch(PDO::FETCH_ASSOC)){
 		  $data[]=$r;
