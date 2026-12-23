@@ -3,7 +3,6 @@
 include_once 'classes/class.user.php';
 include_once 'classes/class.product.php';
 ?>
-<div id="content">
     <?php
       switch($subpage){
                 case 'users':
@@ -20,4 +19,3 @@ include_once 'classes/class.product.php';
                 break; 
             }
     ?>
-  </div>

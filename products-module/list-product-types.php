@@ -1,4 +1,5 @@
-<h3>Category</h3>
+<section class="content-card">
+<h3>Product Types</h3>
 <div class="btn-box">
 <a class="btn-jsactive" onclick="document.getElementById('id01').style.display='block'">New Product Type</a>
 </div>
@@ -22,7 +23,6 @@
                     <td><a href="index.php?page=settings&subpage=products&action=profile&id=<?php echo $type_id;?>"><?php echo $type_id;?></a></td>
                     <td><?php echo $type_name;?></td>
                 </tr>
-                <tr>
             <?php
             $count++;
             }
@@ -31,7 +31,8 @@
             }
             ?>
                 </table>
-  
+</section>
+
 <div id="id01" class="modal">
   <div #id="form-update" class="modal-content">
     <div class="container">

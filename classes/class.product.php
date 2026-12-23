@@ -14,10 +14,11 @@ public function new_product_type($tname){
 		
 	/* Setting Timezone for DB */
 	$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-	$NOW = $NOW->format('Y-m-d H:i:s');
+	$today = $NOW->format('Y-m-d');
+	$time = $NOW->format('H:i:s');
 
 	$data = [
-		[$tname,$NOW,$NOW,'1'],
+		[$tname,$today,$time,'1'],
 	];
 	$stmt = $this->conn->prepare("INSERT INTO tbl_type (type_name, type_date_added, type_time_added, type_status) VALUES (?,?,?,?)");
 	try {
@@ -42,10 +43,11 @@ public function new_product_type($tname){
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 	
 		$data = [
-			[$pname,$desc,$price,$NOW,$NOW,'1',$type],
+			[$pname,$desc,$price,$today,$time,'1',$type],
 		];
 		$stmt = $this->conn->prepare("INSERT INTO tbl_product(prod_name, prod_description, prod_price,prod_date_added, prod_time_added, prod_status, type_id) VALUES (?,?,?,?,?,?,?)");
 		try {
@@ -83,9 +85,9 @@ public function new_product_type($tname){
 		
 		//$keyword = "%".$keyword."%";
 
-		$q = $this->conn->prepare('SELECT * FROM `tbl_product` WHERE `prod_name` LIKE ?');
-		$q->bindValue(1, "%$keyword%", PDO::PARAM_STR);
-		$q->execute();
+		$q = $this->conn->prepare('SELECT * FROM `tbl_product` WHERE `prod_name` LIKE ? OR `prod_description` LIKE ? ORDER BY `prod_name`');
+		$term = "%$keyword%";
+		$q->execute([$term, $term]);
 
 		while($r = $q->fetch(PDO::FETCH_ASSOC)){
 		$data[]= $r;
@@ -97,7 +99,7 @@ public function new_product_type($tname){
 		}
 	}
 	public function list_product(){
-		$sql="SELECT * FROM tbl_product";
+		$sql="SELECT * FROM tbl_product ORDER BY prod_id DESC";
 		$q = $this->conn->query($sql) or die("failed!");
 		while($r = $q->fetch(PDO::FETCH_ASSOC)){
 		$data[]=$r;
@@ -112,12 +114,13 @@ public function update_product_img($fname,$id){
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$sql = "UPDATE tbl_product SET prod_image=:prod_image,prod_date_updated=:prod_date_updated,prod_time_updated=:prod_time_updated WHERE prod_id=:prod_id";
 
 		$q = $this->conn->prepare($sql); 
-		$q->execute(array(':prod_image'=>$fname, ':prod_date_updated'=>$NOW,':prod_time_updated'=>$NOW,':prod_id'=>$id));
+		$q->execute(array(':prod_image'=>$fname, ':prod_date_updated'=>$today,':prod_time_updated'=>$time,':prod_id'=>$id));
 		return true;
 	}
     
@@ -137,12 +140,13 @@ public function update_product_img($fname,$id){
 		
 		/* Setting Timezone for DB */
 		$NOW = new DateTime('now', new DateTimeZone('Asia/Manila'));
-		$NOW = $NOW->format('Y-m-d H:i:s');
+		$today = $NOW->format('Y-m-d');
+		$time = $NOW->format('H:i:s');
 
 		$sql = "UPDATE tbl_product SET prod_name=:prod_name,prod_description=:prod_description,prod_date_updated=:prod_date_updated,prod_time_updated=:prod_time_updated,type_id=:type_id WHERE prod_id=:prod_id";
 
 		$q = $this->conn->prepare($sql);
-		$q->execute(array(':prod_name'=>$pname, ':prod_description'=>$desc,':prod_date_updated'=>$NOW,':prod_time_updated'=>$NOW,':type_id'=>$ptype,':prod_id'=>$id));
+		$q->execute(array(':prod_name'=>$pname, ':prod_description'=>$desc,':prod_date_updated'=>$today,':prod_time_updated'=>$time,':type_id'=>$ptype,':prod_id'=>$id));
 		return true;
 	}
 	function get_prod_name($id){

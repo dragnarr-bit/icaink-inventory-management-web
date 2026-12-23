@@ -9,7 +9,7 @@ $count = 1;
 $hint=' <h3>Search Result(s)</h3><table id="data-list">
 <tr>
    <th>#</th>
-        <th>Order Date / ID</th>
+        <th class="order-date-id">Order Date / ID</th>
         <th>Customer Name</th>
         <th>Address</th>
         <th>Contact Number</th>
@@ -31,7 +31,7 @@ if($data != false){
         $hint .= '
        <tr>
         <td>'.$count.'</td>
-         <td><a href="index.php?page=orders&action=order&id='.$order_id.'">'.$order_id.'-'.$order_date_added.'</a></td></td>
+         <td class="order-date-id"><a href="index.php?page=orders&action=order&id='.$order_id.'">'.$order_id.'-'.$order_date_added.'</a></td>
          <td>'.$order_customer.'</td>
         <td>'.$order_address.'</td>
         <td>'.$order_amount.'</td>

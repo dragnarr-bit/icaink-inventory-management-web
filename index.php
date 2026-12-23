@@ -23,6 +23,8 @@ $user_id = $user->get_user_id($_SESSION['user_email']);
 <html>
 <head>
     <title>ICA Ink</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/style.css?<?php echo time(); ?>">
     <script>
         function logout() {
@@ -50,6 +52,7 @@ $user_id = $user->get_user_id($_SESSION['user_email']);
         <span class="loginprof"><?php echo $user->get_user_lastname($user_id) . ', ' . $user->get_user_firstname($user_id) . "<br>" . "(" .$user->get_user_access($user_id) . ")"; ?>&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;</span>
     </div>
     <div id="contents">
+        <main id="content">
         <?php
         switch ($page) {
             case 'orders':
@@ -66,6 +69,7 @@ $user_id = $user->get_user_id($_SESSION['user_email']);
                 break;
         }
         ?>
+        </main>
     </div>
 </body>
 </html>

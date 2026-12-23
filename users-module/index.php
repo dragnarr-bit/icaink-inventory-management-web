@@ -1,20 +1,29 @@
 <script>
+let searchRequest;
+let defaultSearchMarkup;
 function showResults(str) {
-  if (str.length == 0) {
-    document.getElementById("search-result").innerHTML = "";
+  const results = document.getElementById('search-result');
+  if (!results) return;
+  if (defaultSearchMarkup === undefined) defaultSearchMarkup = results.innerHTML;
+  const query = str.trim();
+  if (searchRequest) searchRequest.abort();
+  if (!query) {
+    results.innerHTML = defaultSearchMarkup;
     return;
-  } else {
-    var xmlhttp = new XMLHttpRequest();
-    xmlhttp.onreadystatechange = function() {
-      if (this.readyState == 4 && this.status == 200) {
-        document.getElementById("search-result").innerHTML = this.responseText;
-      }
-    };
-    xmlhttp.open("GET", "users-module/search.php?q=" + str, true);
-    xmlhttp.send();
   }
+  searchRequest = new XMLHttpRequest();
+  searchRequest.onreadystatechange = function() {
+    if (this.readyState === 4 && this.status === 200) results.innerHTML = this.responseText;
+  };
+  searchRequest.open('GET', 'users-module/search.php?q=' + encodeURIComponent(query), true);
+  searchRequest.send();
 }
 </script>
+<header class="module-heading">
+  <p class="section-eyebrow">SETTINGS · USERS</p>
+  <h2>User administration</h2>
+  <p class="module-subtitle">Manage staff accounts and access.</p>
+</header>
 <div id="third-submenu">
     <a href="index.php?page=settings&subpage=users">List Users</a>  <a href="index.php?page=settings&subpage=users&action=create">New User</a>  
     <h>Search </h><input type="text" id="search" name="search" onkeyup="showResults(this.value)">
